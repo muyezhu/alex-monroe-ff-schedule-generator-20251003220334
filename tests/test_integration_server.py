@@ -132,6 +132,13 @@ class TestServerIntegration(unittest.TestCase):
                 self.assertEqual(resp.getcode(), 200)
                 self.assertEqual(body, "ok")
 
+        # Test root path
+        url = "http://localhost:8080/"
+        with urllib.request.urlopen(url) as resp:
+            body = resp.read().decode()
+            self.assertEqual(resp.getcode(), 200)
+            self.assertEqual(body, "OK")
+
     def test_generate_schedule_invalid_divisions(self):
         """Requests with more than two divisions should return an error."""
         logging.info("Sending invalid GenerateSchedule request to server")
